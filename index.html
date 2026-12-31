@@ -59,6 +59,18 @@
 
     <!-- ==================== HEADER PENUH LEBAR (EDGE-TO-EDGE) ==================== -->
     <header class="w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 shrink-0 z-30">
+        <div class="w-full px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+            <!-- Kiri: Identiti Unit & Jam Langsung -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#be123c] to-[#881337] text-white flex items-center justify-center shadow-sm shrink-0">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.7l5.6 5.6a8 8 0 11-11.2 0L12 2.7z" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">Unit Hematologi — Hospital Baling</h1>
+                    <div class="flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-500">
+                        <span id="live-time" class="font-bold text-[#be123c] tabular-nums">--:--:--</span>
                         <span class="text-slate-300">•</span>
                         <span id="live-date" class="font-medium">Memuatkan...</span>
                     </div>
@@ -174,19 +186,81 @@
                     <p class="text-[11px] text-slate-400 mt-1">Biarkan kosong jika ingin menyimpan nama slot dahulu.</p>
                 </div>
 
-                <!-- Pemilih Warna -->
-                <div>
-                    <span class="block text-xs font-semibold text-slate-700 mb-2">Warna Ikon</span>
-                    <div id="color-picker" class="flex flex-wrap items-center gap-2.5">
-                        <!-- Dijana oleh JS -->
+                <!-- Tab Pilihan Ikon: Ikon Sedia Ada vs Muat Naik Custom -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-3.5">
+                    <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-200/70">
+                        <button type="button" data-icon-tab="builtin" class="icon-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#be123c] shadow-xs transition">
+                            Ikon Sedia Ada
+                        </button>
+                        <button type="button" data-icon-tab="custom" class="icon-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                            Muat Naik / Custom Ikon
+                        </button>
                     </div>
-                </div>
 
-                <!-- Pemilih Ikon SVG -->
-                <div>
-                    <span class="block text-xs font-semibold text-slate-700 mb-2">Pilih Ikon</span>
-                    <div id="icon-picker" class="grid grid-cols-6 sm:grid-cols-8 gap-2">
-                        <!-- Dijana oleh JS -->
+                    <!-- Panel 1: Ikon Sedia Ada (16 Ikon Moden + 8 Warna Gradien) -->
+                    <div id="icon-panel-builtin" class="space-y-3.5">
+                        <!-- Pemilih Warna Gradien -->
+                        <div>
+                            <span class="block text-xs font-semibold text-slate-700 mb-2">Warna Gradien Ikon</span>
+                            <div id="color-picker" class="flex flex-wrap items-center gap-2.5">
+                                <!-- Dijana oleh JS -->
+                            </div>
+                        </div>
+
+                        <!-- Pemilih 16 Ikon SVG Moden -->
+                        <div>
+                            <span class="block text-xs font-semibold text-slate-700 mb-2">Pilih Ikon (16 Pilihan)</span>
+                            <div id="icon-picker" class="grid grid-cols-6 sm:grid-cols-8 gap-2">
+                                <!-- Dijana oleh JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Muat Naik / Custom Ikon -->
+                    <div id="icon-panel-custom" class="hidden space-y-3.5">
+                        <div class="flex flex-col sm:flex-row items-center gap-3.5">
+                            <!-- Pratonton Langsung Ikon Custom -->
+                            <div id="custom-icon-preview-box" class="w-20 h-20 rounded-2xl bg-white border-2 border-dashed border-slate-300 flex items-center justify-center overflow-hidden shrink-0 shadow-xs">
+                                <img id="custom-icon-preview-img" src="" alt="Pratonton Ikon" class="hidden w-full h-full object-contain p-1.5">
+                                <span id="custom-icon-preview-empty" class="text-[10px] font-medium text-slate-400 text-center px-2">Tiada Ikon</span>
+                            </div>
+
+                            <!-- Butang Muat Naik & Buang -->
+                            <div class="flex-1 w-full space-y-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#be123c] text-white hover:bg-[#9f1239] transition cursor-pointer shadow-xs">
+                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                        </svg>
+                                        <span>Muat Naik Ikon</span>
+                                        <input id="custom-icon-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden">
+                                    </label>
+                                    <button id="btn-remove-custom-icon" type="button" class="hidden px-3 py-2 rounded-xl text-xs font-semibold text-rose-700 bg-rose-100 hover:bg-rose-200 transition">
+                                        Buang Ikon Custom
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-slate-500 leading-relaxed">Sokong PNG (lutsinar), JPG, WebP &amp; SVG. Dimampatkan automatik ke 192×192px.</p>
+                            </div>
+                        </div>
+
+                        <!-- URL Gambar Ikon Pilihan -->
+                        <div>
+                            <label for="custom-icon-url" class="block text-[11px] font-semibold text-slate-600 mb-1">Atau Tampal URL Gambar Ikon</label>
+                            <input id="custom-icon-url" type="url" placeholder="https://contoh.com/ikon-makmal.png" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500/25 focus:border-[#be123c]">
+                        </div>
+
+                        <!-- Gaya Paparan Ikon Custom -->
+                        <div class="flex items-center justify-between gap-2 pt-1">
+                            <span class="text-xs font-semibold text-slate-700">Gaya Paparan Ikon:</span>
+                            <div class="inline-flex rounded-xl bg-slate-200/70 p-0.5">
+                                <button type="button" data-icon-fit="contain" class="icon-fit-btn px-3 py-1 rounded-lg text-[11px] font-semibold bg-white text-[#be123c] shadow-xs transition">
+                                    Kemas (Contain)
+                                </button>
+                                <button type="button" data-icon-fit="cover" class="icon-fit-btn px-3 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition">
+                                    Muat Penuh (Cover)
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -620,48 +694,51 @@
                 '}'
             ].join('\n');
 
-            // Palet 8 Warna
+            // Palet 8 Warna Gradien Moden (termasuk keserasian warna lama)
             const COLORS = {
-                rose:    { label: 'Merah Hematologi', dot: 'bg-rose-600',    bg: 'bg-rose-100 text-rose-700',       badge: 'bg-rose-50 text-rose-700',       ring: 'hover:border-rose-300' },
-                emerald: { label: 'Hijau Sheet',      dot: 'bg-emerald-600', bg: 'bg-emerald-100 text-emerald-700', badge: 'bg-emerald-50 text-emerald-700', ring: 'hover:border-emerald-300' },
-                blue:    { label: 'Biru WebApp',      dot: 'bg-blue-600',    bg: 'bg-blue-100 text-blue-700',       badge: 'bg-blue-50 text-blue-700',       ring: 'hover:border-blue-300' },
-                orange:  { label: 'Jingga',           dot: 'bg-orange-500',  bg: 'bg-orange-100 text-orange-700',   badge: 'bg-orange-50 text-orange-700',   ring: 'hover:border-orange-300' },
-                purple:  { label: 'Ungu',             dot: 'bg-purple-600',  bg: 'bg-purple-100 text-purple-700',   badge: 'bg-purple-50 text-purple-700',   ring: 'hover:border-purple-300' },
-                teal:    { label: 'Teal',             dot: 'bg-teal-600',    bg: 'bg-teal-100 text-teal-700',       badge: 'bg-teal-50 text-teal-700',       ring: 'hover:border-teal-300' },
-                indigo:  { label: 'Indigo',           dot: 'bg-indigo-600',  bg: 'bg-indigo-100 text-indigo-700',   badge: 'bg-indigo-50 text-indigo-700',   ring: 'hover:border-indigo-300' },
-                slate:   { label: 'Kelabu',           dot: 'bg-slate-500',   bg: 'bg-slate-100 text-slate-600',     badge: 'bg-slate-100 text-slate-600',    ring: 'hover:border-slate-300' }
+                ruby:    { label: 'Ruby Hematologi', dot: 'bg-gradient-to-br from-rose-600 to-red-800',       bg: 'bg-gradient-to-br from-rose-600 to-red-800 text-white shadow-md shadow-rose-600/25',         ring: 'hover:border-rose-300' },
+                rose:    { label: 'Rose Moden',      dot: 'bg-gradient-to-br from-pink-500 to-rose-600',      bg: 'bg-gradient-to-br from-pink-500 to-rose-600 text-white shadow-md shadow-pink-500/25',        ring: 'hover:border-pink-300' },
+                blue:    { label: 'Biru WebApp',     dot: 'bg-gradient-to-br from-sky-500 to-blue-700',       bg: 'bg-gradient-to-br from-sky-500 to-blue-700 text-white shadow-md shadow-blue-600/25',         ring: 'hover:border-blue-300' },
+                emerald: { label: 'Zamrud Sheet',    dot: 'bg-gradient-to-br from-emerald-500 to-teal-700',   bg: 'bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-md shadow-emerald-600/25',  ring: 'hover:border-emerald-300' },
+                amber:   { label: 'Amber Klinikal',  dot: 'bg-gradient-to-br from-amber-500 to-orange-600',   bg: 'bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-md shadow-amber-500/25',    ring: 'hover:border-amber-300' },
+                purple:  { label: 'Ungu Patologi',   dot: 'bg-gradient-to-br from-violet-500 to-purple-700',  bg: 'bg-gradient-to-br from-violet-500 to-purple-700 text-white shadow-md shadow-purple-600/25',  ring: 'hover:border-purple-300' },
+                teal:    { label: 'Teal Makmal',     dot: 'bg-gradient-to-br from-teal-500 to-cyan-700',      bg: 'bg-gradient-to-br from-teal-500 to-cyan-700 text-white shadow-md shadow-teal-600/25',        ring: 'hover:border-teal-300' },
+                indigo:  { label: 'Indigo Sistem',   dot: 'bg-gradient-to-br from-indigo-500 to-blue-800',    bg: 'bg-gradient-to-br from-indigo-500 to-blue-800 text-white shadow-md shadow-indigo-600/25',    ring: 'hover:border-indigo-300' }
             };
+            const LEGACY_COLOR_MAP = { orange: 'amber', slate: 'indigo' };
 
-            // 14 Ikon SVG Bersih
+            // 16 Ikon SVG Moden & Tajam (Duotone / Perubatan & Aplikasi)
             const ICONS = {
-                droplet:    '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />',
-                sheet:      '<path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />',
-                calendar:   '<path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />',
-                box:        '<path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />',
-                alert:      '<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />',
-                clipboard:  '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />',
-                globe:      '<path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />',
-                book:       '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />',
-                chart:      '<path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />',
-                beaker:     '<path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />',
-                folder:     '<path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />',
-                link:       '<path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />',
-                shield:     '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />',
-                plus:       '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />'
+                droplet:    '<path fill="currentColor" fill-opacity="0.22" d="M12 2.7l5.6 5.6a8 8 0 11-11.2 0L12 2.7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.7l5.6 5.6a8 8 0 11-11.2 0L12 2.7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 14.5a3 3 0 003 3"/>',
+                microscope: '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18h12M9 18v-3m6 3v-2a5 5 0 00-3-4.58M10 4l4 1-1.8 6.5-4-1L10 4zM7 14h6"/>',
+                beaker:     '<path fill="currentColor" fill-opacity="0.2" d="M7 14h10l2.2 4.4A1.5 1.5 0 0117.85 20H6.15a1.5 1.5 0 01-1.35-2.16L7 14z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v5.5L5.2 17.8A1.5 1.5 0 006.54 20h10.92a1.5 1.5 0 001.34-2.2L14 8.5V3"/>',
+                pulse:      '<path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',
+                sheet:      '<rect x="3" y="4" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.18"/><rect x="3" y="4" width="18" height="16" rx="2.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M9 4v16"/>',
+                calendar:   '<rect x="3" y="5" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity="0.18"/><rect x="3" y="5" width="18" height="16" rx="2.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 3v4m8-4v4M3 10h18m-10 4h2m-2 3h5"/>',
+                box:        '<path fill="currentColor" fill-opacity="0.18" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 9l8-4.5M12 12v9m0-9L4 7.5"/>',
+                alert:      '<path fill="currentColor" fill-opacity="0.2" d="M12 3.5L21 19a1.5 1.5 0 01-1.3 2.25H4.3A1.5 1.5 0 013 19L12 3.5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5L21 19a1.5 1.5 0 01-1.3 2.25H4.3A1.5 1.5 0 013 19L12 3.5zM12 10v4m0 3.5h.01"/>',
+                clipboard:  '<rect x="5" y="4" width="14" height="17" rx="2" fill="currentColor" fill-opacity="0.18"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 4.5h6M9 3h6a1 1 0 011 1v1.5a1 1 0 01-1 1H9a1 1 0 01-1-1V4a1 1 0 011-1zM5 6.5A2 2 0 017 4.5h1m8 0h1a2 2 0 012 2V19a2 2 0 01-2 2H7a2 2 0 01-2-2V6.5zM9 11h6m-6 4h4"/>',
+                globe:      '<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.18"/><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 010 18M12 3a13 13 0 000 18"/>',
+                book:       '<path fill="currentColor" fill-opacity="0.18" d="M4 5.5A2.5 2.5 0 016.5 3H12v17H6.5A2.5 2.5 0 014 17.5v-12z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 6c-1.5-1.3-3.5-2-5.5-2A2.5 2.5 0 004 6.5v11A2.5 2.5 0 006.5 20c2 0 4 .7 5.5 2 1.5-1.3 3.5-2 5.5-2a2.5 2.5 0 002.5-2.5v-11A2.5 2.5 0 0017.5 4c-2 0-4 .7-5.5 2zm0 0v16"/>',
+                chart:      '<path fill="currentColor" fill-opacity="0.2" d="M4 13h4v7H4zm6-5h4v12h-4zm6-4h4v16h-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16M5 20v-7h3v7m2 0V8h4v12m2 0V4h3v16"/>',
+                folder:     '<path fill="currentColor" fill-opacity="0.2" d="M3 7a2 2 0 012-2h4.5l2 2H19a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4.5l2 2H19a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>',
+                shield:     '<path fill="currentColor" fill-opacity="0.2" d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3zM9.5 12l1.8 1.8 3.7-3.8"/>',
+                link:       '<path stroke-linecap="round" stroke-linejoin="round" d="M10 14a4 4 0 005.66 0l2.83-2.83a4 4 0 00-5.66-5.66L11.4 6.9M14 10a4 4 0 00-5.66 0l-2.83 2.83a4 4 0 005.66 5.66l1.43-1.4"/>',
+                plus:       '<path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5"/>'
             };
 
             // 10 Slot Lalai (8 Cadangan Hematologi + 2 Slot Tambahan)
             const DEFAULT_SLOTS = [
-                { name: 'IQC & Kawalan Mutu',     url: '', color: 'rose',    icon: 'droplet' },
-                { name: 'Jadual Tugas & On-Call', url: '', color: 'emerald', icon: 'calendar' },
-                { name: 'Inventori Reagen',       url: '', color: 'orange',  icon: 'box' },
-                { name: 'Keputusan Kritikal',     url: '', color: 'rose',    icon: 'alert' },
-                { name: 'Daftar Sampel / Log',    url: '', color: 'teal',    icon: 'clipboard' },
-                { name: 'WebApp Makmal',          url: '', color: 'blue',    icon: 'globe' },
-                { name: 'SOP & Manual Unit',      url: '', color: 'purple',  icon: 'book' },
-                { name: 'Laporan Bulanan',        url: '', color: 'indigo',  icon: 'chart' },
-                { name: 'Slot Tambahan 9',        url: '', color: 'slate',   icon: 'plus' },
-                { name: 'Slot Tambahan 10',       url: '', color: 'slate',   icon: 'plus' }
+                { name: 'IQC & Kawalan Mutu',     url: '', color: 'ruby',    icon: 'droplet',   customIcon: '', customIconFit: 'contain' },
+                { name: 'Jadual Tugas & On-Call', url: '', color: 'emerald', icon: 'calendar',  customIcon: '', customIconFit: 'contain' },
+                { name: 'Inventori Reagen',       url: '', color: 'amber',   icon: 'box',       customIcon: '', customIconFit: 'contain' },
+                { name: 'Keputusan Kritikal',     url: '', color: 'rose',    icon: 'alert',     customIcon: '', customIconFit: 'contain' },
+                { name: 'Daftar Sampel / Log',    url: '', color: 'teal',    icon: 'clipboard', customIcon: '', customIconFit: 'contain' },
+                { name: 'WebApp Makmal',          url: '', color: 'blue',    icon: 'globe',     customIcon: '', customIconFit: 'contain' },
+                { name: 'SOP & Manual Unit',      url: '', color: 'purple',  icon: 'book',      customIcon: '', customIconFit: 'contain' },
+                { name: 'Laporan Bulanan',        url: '', color: 'indigo',  icon: 'chart',     customIcon: '', customIconFit: 'contain' },
+                { name: 'Slot Tambahan 9',        url: '', color: 'ruby',    icon: 'plus',      customIcon: '', customIconFit: 'contain' },
+                { name: 'Slot Tambahan 10',       url: '', color: 'blue',    icon: 'plus',      customIcon: '', customIconFit: 'contain' }
             ];
 
             // State Aplikasi
@@ -676,8 +753,11 @@
             let bgConfig = { ...DEFAULT_BG };
             let draftBg = { ...DEFAULT_BG };
             let editMode = false;
-            let selectedColor = 'rose';
+            let selectedColor = 'ruby';
             let selectedIcon = 'droplet';
+            let selectedIconTab = 'builtin';
+            let draftCustomIcon = '';
+            let draftCustomIconFit = 'contain';
             let pendingDeleteConfirm = false;
 
             // ==================== LATAR BELAKANG TEMA HEMATOLOGI ====================
@@ -991,7 +1071,9 @@
 
                 slots.forEach((slot, idx) => {
                     const hasUrl = Boolean((slot.url || '').trim());
-                    const palette = COLORS[slot.color] || COLORS.slate;
+                    const hasCustomIcon = Boolean((slot.customIcon || '').trim());
+                    const colorKey = COLORS[slot.color] ? slot.color : (LEGACY_COLOR_MAP[slot.color] || 'ruby');
+                    const palette = COLORS[colorKey] || COLORS.ruby;
                     const svgPath = ICONS[slot.icon] || ICONS.link;
 
                     const card = document.createElement('div');
@@ -999,7 +1081,7 @@
                     card.setAttribute('tabindex', '0');
 
                     if (hasUrl) {
-                        card.className = `group relative bg-white/92 backdrop-blur-sm rounded-2xl border border-slate-200/90 ${palette.ring} shadow-xs hover:shadow-md transition-all duration-150 p-4 flex flex-col items-center justify-center text-center cursor-pointer select-none min-h-[150px] md:min-h-0`;
+                        card.className = `group relative bg-white/92 backdrop-blur-sm rounded-2xl border border-slate-200/90 ${palette.ring} shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-150 p-4 flex flex-col items-center justify-center text-center cursor-pointer select-none min-h-[150px] md:min-h-0`;
                     } else {
                         card.className = 'group relative bg-white/80 backdrop-blur-sm rounded-2xl border-2 border-dashed border-slate-300/80 hover:border-rose-300 hover:bg-white/95 transition-all duration-150 p-4 flex flex-col items-center justify-center text-center cursor-pointer select-none min-h-[150px] md:min-h-0';
                     }
@@ -1025,12 +1107,26 @@
                         card.appendChild(badgeNum);
                     }
 
-                    // Bekas ikon
+                    // Bekas ikon (menyokong Ikon Custom atau Ikon SVG Gradien)
                     const iconWrap = document.createElement('div');
-                    iconWrap.className = hasUrl
-                        ? `w-14 h-14 sm:w-16 sm:h-16 rounded-2xl ${palette.bg} flex items-center justify-center mb-3 group-hover:scale-105 transition-transform`
-                        : 'w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-slate-100 text-slate-400 group-hover:bg-rose-50 group-hover:text-[#be123c] flex items-center justify-center mb-3 transition-colors';
-                    iconWrap.innerHTML = `<svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">${svgPath}</svg>`;
+                    if (hasCustomIcon) {
+                        const fitClass = slot.customIconFit === 'cover' ? 'object-cover w-full h-full' : 'object-contain w-full h-full p-1.5';
+                        iconWrap.className = 'w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center justify-center mb-3 overflow-hidden group-hover:scale-105 transition-transform';
+                        const img = document.createElement('img');
+                        img.src = slot.customIcon;
+                        img.alt = slot.name || `Ikon #${idx + 1}`;
+                        img.className = fitClass;
+                        img.onerror = () => {
+                            iconWrap.className = `w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-2xl ${palette.bg} flex items-center justify-center mb-3 group-hover:scale-105 transition-transform`;
+                            iconWrap.innerHTML = `<svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">${svgPath}</svg>`;
+                        };
+                        iconWrap.appendChild(img);
+                    } else {
+                        iconWrap.className = hasUrl
+                            ? `w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-2xl ${palette.bg} flex items-center justify-center mb-3 group-hover:scale-105 transition-transform`
+                            : 'w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-2xl bg-slate-100 text-slate-400 group-hover:bg-rose-50 group-hover:text-[#be123c] flex items-center justify-center mb-3 transition-colors';
+                        iconWrap.innerHTML = `<svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">${svgPath}</svg>`;
+                    }
 
                     // Nama slot
                     const titleEl = document.createElement('h2');
@@ -1299,7 +1395,7 @@
             function openSlotModal(index) {
                 const isNew = index < 0 || index >= slots.length;
                 const slot = isNew
-                    ? { name: '', url: '', color: 'rose', icon: 'link' }
+                    ? { name: '', url: '', color: 'ruby', icon: 'link', customIcon: '', customIconFit: 'contain' }
                     : slots[index];
 
                 document.getElementById('slot-index').value = isNew ? -1 : index;
@@ -1309,10 +1405,16 @@
                 document.getElementById('slot-name').value = slot.name || '';
                 document.getElementById('slot-url').value = slot.url || '';
 
-                selectedColor = COLORS[slot.color] ? slot.color : 'rose';
+                const resolvedColor = COLORS[slot.color] ? slot.color : (LEGACY_COLOR_MAP[slot.color] || 'ruby');
+                selectedColor = resolvedColor;
                 selectedIcon = ICONS[slot.icon] ? slot.icon : 'link';
+                draftCustomIcon = (slot.customIcon || '').trim();
+                draftCustomIconFit = slot.customIconFit === 'cover' ? 'cover' : 'contain';
+
                 renderColorPicker();
                 renderIconPicker();
+                updateCustomIconUI();
+                switchIconTab(draftCustomIcon ? 'custom' : 'builtin');
 
                 const btnClear = document.getElementById('btn-clear-slot');
                 const btnDelete = document.getElementById('btn-delete-slot');
@@ -1330,6 +1432,93 @@
                 setTimeout(() => document.getElementById('slot-name').focus(), 50);
             }
 
+            // ==================== KAWALAN IKON CUSTOM ====================
+            function switchIconTab(tabName) {
+                selectedIconTab = tabName === 'custom' ? 'custom' : 'builtin';
+                const builtinPanel = document.getElementById('icon-panel-builtin');
+                const customPanel = document.getElementById('icon-panel-custom');
+                if (builtinPanel) builtinPanel.classList.toggle('hidden', selectedIconTab !== 'builtin');
+                if (customPanel) customPanel.classList.toggle('hidden', selectedIconTab !== 'custom');
+
+                document.querySelectorAll('.icon-tab-btn').forEach(btn => {
+                    const active = btn.getAttribute('data-icon-tab') === selectedIconTab;
+                    btn.className = active
+                        ? 'icon-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#be123c] shadow-xs transition'
+                        : 'icon-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+                });
+            }
+
+            function updateCustomIconUI() {
+                const imgEl = document.getElementById('custom-icon-preview-img');
+                const emptyEl = document.getElementById('custom-icon-preview-empty');
+                const removeBtn = document.getElementById('btn-remove-custom-icon');
+                const urlInput = document.getElementById('custom-icon-url');
+
+                if (imgEl && emptyEl) {
+                    if (draftCustomIcon) {
+                        imgEl.src = draftCustomIcon;
+                        imgEl.className = draftCustomIconFit === 'cover'
+                            ? 'w-full h-full object-cover'
+                            : 'w-full h-full object-contain p-1.5';
+                        imgEl.classList.remove('hidden');
+                        emptyEl.classList.add('hidden');
+                    } else {
+                        imgEl.removeAttribute('src');
+                        imgEl.classList.add('hidden');
+                        emptyEl.classList.remove('hidden');
+                    }
+                }
+                if (removeBtn) {
+                    removeBtn.classList.toggle('hidden', !draftCustomIcon);
+                }
+                if (urlInput && document.activeElement !== urlInput) {
+                    urlInput.value = (draftCustomIcon && !draftCustomIcon.startsWith('data:')) ? draftCustomIcon : '';
+                }
+                document.querySelectorAll('.icon-fit-btn').forEach(btn => {
+                    const active = btn.getAttribute('data-icon-fit') === draftCustomIconFit;
+                    btn.className = active
+                        ? 'icon-fit-btn px-3 py-1 rounded-lg text-[11px] font-semibold bg-white text-[#be123c] shadow-xs transition'
+                        : 'icon-fit-btn px-3 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition';
+                });
+            }
+
+            function handleCustomIconUpload(file) {
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        try {
+                            // Ubah saiz maksimum 192x192px & kekalkan latar lutsinar (PNG)
+                            const maxDim = 192;
+                            let w = img.width || maxDim;
+                            let h = img.height || maxDim;
+                            if (w > maxDim || h > maxDim) {
+                                const scale = Math.min(maxDim / w, maxDim / h);
+                                w = Math.max(1, Math.round(w * scale));
+                                h = Math.max(1, Math.round(h * scale));
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            ctx.clearRect(0, 0, w, h);
+                            ctx.drawImage(img, 0, 0, w, h);
+                            const compressed = canvas.toDataURL('image/png');
+
+                            draftCustomIcon = compressed;
+                            updateCustomIconUI();
+                            showToast('Ikon custom berjaya dimuat naik.', 'success');
+                        } catch (_) {
+                            showToast('Gagal memproses gambar ikon.', 'error');
+                        }
+                    };
+                    img.onerror = () => showToast('Fail gambar ikon tidak dapat dibaca.', 'error');
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
             function handleSlotSubmit(e) {
                 e.preventDefault();
                 const idx = parseInt(document.getElementById('slot-index').value, 10);
@@ -1341,11 +1530,18 @@
                     return;
                 }
 
+                const rawIconUrl = (document.getElementById('custom-icon-url').value || '').trim();
+                const finalCustomIcon = draftCustomIcon
+                    ? draftCustomIcon
+                    : (rawIconUrl ? normalizeUrl(rawIconUrl) : '');
+
                 const updatedSlot = {
                     name,
                     url,
                     color: selectedColor,
-                    icon: selectedIcon
+                    icon: selectedIcon,
+                    customIcon: finalCustomIcon,
+                    customIconFit: draftCustomIconFit
                 };
 
                 if (idx < 0 || idx >= slots.length) {
@@ -1600,6 +1796,33 @@
                 document.getElementById('form-slot').addEventListener('submit', handleSlotSubmit);
                 document.getElementById('btn-clear-slot').addEventListener('click', handleClearSlot);
                 document.getElementById('btn-delete-slot').addEventListener('click', handleDeleteSlot);
+
+                // Tab & Kawalan Ikon Custom
+                document.querySelectorAll('.icon-tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => switchIconTab(btn.getAttribute('data-icon-tab')));
+                });
+                document.querySelectorAll('.icon-fit-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        draftCustomIconFit = btn.getAttribute('data-icon-fit') === 'cover' ? 'cover' : 'contain';
+                        updateCustomIconUI();
+                    });
+                });
+                document.getElementById('custom-icon-file').addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (file) handleCustomIconUpload(file);
+                    e.target.value = '';
+                });
+                document.getElementById('custom-icon-url').addEventListener('input', (e) => {
+                    const val = e.target.value.trim();
+                    draftCustomIcon = val ? normalizeUrl(val) : '';
+                    updateCustomIconUI();
+                });
+                document.getElementById('btn-remove-custom-icon').addEventListener('click', () => {
+                    draftCustomIcon = '';
+                    document.getElementById('custom-icon-url').value = '';
+                    updateCustomIconUI();
+                    switchIconTab('builtin');
+                });
 
                 // Tab & Butang Modal Google Drive
                 document.querySelectorAll('.drive-tab-btn').forEach(btn => {
